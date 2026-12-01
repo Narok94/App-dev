@@ -1,1 +1,23 @@
 @import "../styles/globals.css";
+
+@layer components {
+  .study-panel {
+    @apply rounded-2xl border border-[#2C3247] bg-[#1B1F2E] p-4 sm:p-5;
+  }
+
+  .study-heading {
+    @apply text-xl font-bold leading-tight;
+  }
+
+  .study-label {
+    @apply block min-w-0 text-sm font-medium text-[#B0B6CB];
+  }
+
+  .study-input {
+    @apply mt-1 block min-h-11 w-full rounded-xl border border-[#414962] bg-[#12151F] px-3 py-2 text-base text-[#F2F1EA];
+  }
+
+  .study-action {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#C8F03D]/35 bg-[#C8F03D]/10 px-3 py-2 text-sm font-semibold text-[#C8F03D] hover:bg-[#C8F03D]/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}

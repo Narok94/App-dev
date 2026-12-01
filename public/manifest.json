@@ -2,7 +2,7 @@
   "id": "/",
   "name": "App-dev",
   "short_name": "App-dev",
-  "description": "Aplicativo de aprendizado prático e interativo de desenvolvimento web.",
+  "description": "Acompanhe seus estudos de Python, automação e IA com o Tatu.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

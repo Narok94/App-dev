@@ -90,11 +90,11 @@ export function validateUserState(
       : fallback.currentModuleId;
 
   const completedLessonIds = Array.isArray(record.completedLessonIds)
-    ? record.completedLessonIds.filter(isValidId)
+    ? record.completedLessonIds.filter((id) => isValidId(id))
     : fallback.completedLessonIds;
 
   const completedQuestIds = Array.isArray(record.completedQuestIds)
-    ? record.completedQuestIds.filter(isValidId)
+    ? record.completedQuestIds.filter((id) => isValidId(id))
     : fallback.completedQuestIds;
 
   const completedModulesCount =

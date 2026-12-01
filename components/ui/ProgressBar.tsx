@@ -7,7 +7,7 @@ interface ProgressBarProps {
   className?: string;
   showLabel?: boolean;
   label?: string;
-  colorVariant?: 'moss' | 'terracotta' | 'gold' | 'emerald' | 'electric' | 'cyan';
+  colorVariant?: 'moss' | 'terracotta' | 'gold' | 'emerald' | 'electric' | 'cyan' | 'lime';
 }
 
 export function ProgressBar({
@@ -27,6 +27,7 @@ export function ProgressBar({
     moss: 'bg-gradient-to-r from-[#16A34A] to-[#047857]',
     terracotta: 'bg-gradient-to-r from-[#FB923C] to-[#EA580C]',
     gold: 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B]',
+    lime: 'bg-[#C8F03D]',
   };
 
   return (
@@ -37,7 +38,7 @@ export function ProgressBar({
           <span className="font-mono text-[#38BDF8]">{percentage}%</span>
         </div>
       )}
-      <div className="h-2 w-full overflow-hidden rounded-full bg-[#1E293B] border border-[#334155]/60 p-[1px] shadow-inner">
+      <div role="progressbar" aria-label={label ?? 'Progresso'} aria-valuenow={percentage} className="h-2 w-full overflow-hidden rounded-full bg-[#1E293B] border border-[#334155]/60 p-[1px] shadow-inner">
         <div
           className={cn(
             'h-full rounded-full transition-all duration-700 ease-out shadow-xs',

@@ -1,53 +1,33 @@
-import { Home, Compass, BookOpen } from 'lucide-react';
+import { BookOpen, Compass, Home } from 'lucide-react';
+
+const tabs = [
+  { id: 'home', label: 'Início', Icon: Home },
+  { id: 'journey', label: 'Jornada', Icon: Compass },
+  { id: 'learning', label: 'Meu aprendizado', Icon: BookOpen },
+] as const;
+
+export type StudyTab = (typeof tabs)[number]['id'];
 
 interface MobileNavProps {
-  currentTab: 'home' | 'learn';
-  onTabChange: (tab: 'home' | 'learn') => void;
+  currentTab: StudyTab;
+  onTabChange: (tab: StudyTab) => void;
 }
 
 export function MobileNav({ currentTab, onTabChange }: MobileNavProps) {
   return (
-    <nav
-      aria-label="Navegação mobile"
-      className="fixed bottom-0 left-0 right-0 z-40 sm:hidden border-t border-[#E5DFD4] bg-[#FAF8F5]/95 backdrop-blur-md px-6 py-2 shadow-lg"
-    >
-      <div className="flex items-center justify-around max-w-md mx-auto">
+    <nav aria-label="Navegação principal" className="grid grid-cols-3 gap-1 rounded-2xl border border-[#2C3247] bg-[#1B1F2E] p-1">
+      {tabs.map(({ id, label, Icon }) => (
         <button
-          onClick={() => onTabChange('home')}
-          className={`flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 gap-1 transition-colors ${
-            currentTab === 'home'
-              ? 'text-[#2B231D] font-bold'
-              : 'text-[#8A7E72] hover:text-[#2B231D]'
-          }`}
+          key={id}
+          type="button"
+          aria-current={currentTab === id ? 'page' : undefined}
+          onClick={() => onTabChange(id)}
+          className="flex min-h-12 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center text-xs font-semibold text-[#B0B6CB] transition-colors hover:bg-[#232840] aria-[current=page]:bg-[#C8F03D]/10 aria-[current=page]:text-[#C8F03D] sm:flex-row sm:gap-2 sm:text-sm"
         >
-          <div
-            className={`p-1 rounded-xl transition-all ${
-              currentTab === 'home' ? 'bg-[#EFEAE2]' : ''
-            }`}
-          >
-            <Home className="h-5 w-5" />
-          </div>
-          <span className="text-[11px] leading-none">Início</span>
+          <Icon className="size-4 shrink-0" aria-hidden="true" />
+          {label}
         </button>
-
-        <button
-          onClick={() => onTabChange('learn')}
-          className={`flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 gap-1 transition-colors ${
-            currentTab === 'learn'
-              ? 'text-[#2E5A44] font-bold'
-              : 'text-[#8A7E72] hover:text-[#2B231D]'
-          }`}
-        >
-          <div
-            className={`p-1 rounded-xl transition-all ${
-              currentTab === 'learn' ? 'bg-[#EAF3EC]' : ''
-            }`}
-          >
-            <Compass className="h-5 w-5" />
-          </div>
-          <span className="text-[11px] leading-none">Aprender</span>
-        </button>
-      </div>
+      ))}
     </nav>
   );
 }
